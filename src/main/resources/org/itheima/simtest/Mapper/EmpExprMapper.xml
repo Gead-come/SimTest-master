@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="org.itheima.simtest.Mapper.EmpExprMapper">
+
+    <insert id="insertBatch">
+        insert into emp_expr value
+        <foreach collection="exprList" item="item" separator=",">
+            (null,#{item.empId},#{item.begin},#{item.end},#{item.company},#{item.job})
+        </foreach>
+    </insert>
+</mapper>
